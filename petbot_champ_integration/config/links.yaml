@@ -1,0 +1,25 @@
+/**:
+  ros__parameters:
+    links_map:
+      base: base_link
+      left_front:
+        - champ_fl_hip_link
+        - champ_fl_thigh_link
+        - champ_fl_lower_link
+        - champ_fl_foot_link
+      right_front:
+        - champ_fr_hip_link
+        - champ_fr_thigh_link
+        - champ_fr_lower_link
+        - champ_fr_foot_link
+      left_hind:
+        - champ_rl_hip_link
+        - champ_rl_thigh_link
+        - champ_rl_lower_link
+        - champ_rl_foot_link
+      right_hind:
+        - champ_rr_hip_link
+        - champ_rr_thigh_link
+        - champ_rr_lower_link
+        - champ_rr_foot_link
+

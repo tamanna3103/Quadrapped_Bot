@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<robot name="petbot_champ">
+
+  <link name="base_link"/>
+
+  <link name="champ_fl_hip_link"/>
+  <link name="champ_fl_thigh_link"/>
+  <link name="champ_fl_lower_link"/>
+  <link name="champ_fl_foot_link"/>
+
+  <joint name="champ_fl_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="champ_fl_hip_link"/>
+    <origin xyz="0.07175 0.045 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_fl_thigh" type="revolute">
+    <parent link="champ_fl_hip_link"/>
+    <child link="champ_fl_thigh_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_fl_knee" type="revolute">
+    <parent link="champ_fl_thigh_link"/>
+    <child link="champ_fl_lower_link"/>
+    <origin xyz="0 0 -0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_fl_foot" type="fixed">
+    <parent link="champ_fl_lower_link"/>
+    <child link="champ_fl_foot_link"/>
+    <origin xyz="0 0 -0.08" rpy="0 0 0"/>
+  </joint>
+
+  <link name="champ_fr_hip_link"/>
+  <link name="champ_fr_thigh_link"/>
+  <link name="champ_fr_lower_link"/>
+  <link name="champ_fr_foot_link"/>
+
+  <joint name="champ_fr_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="champ_fr_hip_link"/>
+    <origin xyz="0.06775 -0.045 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_fr_thigh" type="revolute">
+    <parent link="champ_fr_hip_link"/>
+    <child link="champ_fr_thigh_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_fr_knee" type="revolute">
+    <parent link="champ_fr_thigh_link"/>
+    <child link="champ_fr_lower_link"/>
+    <origin xyz="0 0 -0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_fr_foot" type="fixed">
+    <parent link="champ_fr_lower_link"/>
+    <child link="champ_fr_foot_link"/>
+    <origin xyz="0 0 -0.08" rpy="0 0 0"/>
+  </joint>
+
+  <link name="champ_rl_hip_link"/>
+  <link name="champ_rl_thigh_link"/>
+  <link name="champ_rl_lower_link"/>
+  <link name="champ_rl_foot_link"/>
+
+  <joint name="champ_rl_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="champ_rl_hip_link"/>
+    <origin xyz="-0.07175 0.045 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_rl_thigh" type="revolute">
+    <parent link="champ_rl_hip_link"/>
+    <child link="champ_rl_thigh_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_rl_knee" type="revolute">
+    <parent link="champ_rl_thigh_link"/>
+    <child link="champ_rl_lower_link"/>
+    <origin xyz="0 0 -0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_rl_foot" type="fixed">
+    <parent link="champ_rl_lower_link"/>
+    <child link="champ_rl_foot_link"/>
+    <origin xyz="0 0 -0.08" rpy="0 0 0"/>
+  </joint>
+
+  <link name="champ_rr_hip_link"/>
+  <link name="champ_rr_thigh_link"/>
+  <link name="champ_rr_lower_link"/>
+  <link name="champ_rr_foot_link"/>
+
+  <joint name="champ_rr_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="champ_rr_hip_link"/>
+    <origin xyz="-0.07175 -0.045 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_rr_thigh" type="revolute">
+    <parent link="champ_rr_hip_link"/>
+    <child link="champ_rr_thigh_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_rr_knee" type="revolute">
+    <parent link="champ_rr_thigh_link"/>
+    <child link="champ_rr_lower_link"/>
+    <origin xyz="0 0 -0.08" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="30" velocity="5"/>
+  </joint>
+  <joint name="champ_rr_foot" type="fixed">
+    <parent link="champ_rr_lower_link"/>
+    <child link="champ_rr_foot_link"/>
+    <origin xyz="0 0 -0.08" rpy="0 0 0"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,19 @@
+/**:
+  ros__parameters:
+    joints_map:
+      left_front:
+        - champ_fl_hip
+        - champ_fl_thigh
+        - champ_fl_knee
+      right_front:
+        - champ_fr_hip
+        - champ_fr_thigh
+        - champ_fr_knee
+      left_hind:
+        - champ_rl_hip
+        - champ_rl_thigh
+        - champ_rl_knee
+      right_hind:
+        - champ_rr_hip
+        - champ_rr_thigh
+        - champ_rr_knee
