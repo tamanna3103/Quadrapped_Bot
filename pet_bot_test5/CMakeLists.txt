@@ -26,7 +26,9 @@ install(PROGRAMS
   scripts/gazebo_pose_reader.py
    scripts/teleop_keyboard.py
   scripts/rotate_gait.py
-
+  scripts/arduino_node.py
+  scripts/arduino_node1.py
+  scripts/champ_trajectory_bridge.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

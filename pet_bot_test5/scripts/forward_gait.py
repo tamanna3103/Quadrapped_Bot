@@ -18,7 +18,12 @@ CYCLE_TIME = 0.8
 STEP_LENGTH = 0.07
 STEP_HEIGHT = 0.02
 BODY_HEIGHT = 0.15
-
+p00 = 45.75
+p10 = 0.7964
+p01 = -0.02648
+p20 = 0.002635
+p11 = -0.01639
+p02 = -0.00144
 DX_STANCE = STEP_LENGTH / (CYCLE_TIME / 2) / RATE
 
 STARTUP_HOLD = 1.0
@@ -41,23 +46,61 @@ NEUTRAL = {
 HIP_SIGN = {"FL": -1, "FR": +1, "RL": +1, "RR": -1}
 THIGH_SIGN = {"FL": +1, "FR": -1, "RL": -1, "RR": -1}
 KNEE_SIGN  = {"FL": +1, "FR": -1, "RL": +1, "RR": -1}
+def calculate_knee_motor_deg(x_deg: float, z_deg: float) -> float:
+        """
+        Maps thigh motor angle x_deg and target IK knee angle z_deg 
+        to physical knee motor angle y_deg.
+        """
+        VALID_MIN = -90.0
+        VALID_MAX = 90.0
+        A = p02
+        B = p01 + (p11 * x_deg)
+        C = p00 + (p10 * x_deg) + (p20 * (x_deg ** 2)) - z_deg
+
+        discriminant = (B ** 2) - (4 * A * C)
+
+        
+        if discriminant < 0:
+            discriminant = 0.0
+
+        sqrt_disc = math.sqrt(discriminant)
+
+        y_deg = 0.0
+        y_deg_1 = (-B + sqrt_disc) / (2.0 * A)
+        y_deg_2 = (-B - sqrt_disc) / (2.0 * A)
+        if VALID_MIN <= y_deg_1 <= VALID_MAX:
+            y_deg = y_deg_1
+        elif VALID_MIN <= y_deg_2 <= VALID_MAX:
+            y_deg = y_deg_2
+
+
+        return y_deg
 
 # ============================================================
 # IK
 # ============================================================
 def leg_ik(x, z):
     r = math.hypot(x, z)
-    r = max(min(r, L1 + L2 - 1e-6), abs(L1 - L2) + 1e-6)
+    r = max(min(r, L1 + L2 - 0.04), abs(L1 - L2) + 0.04)
 
     cos_k = (L1*L1 + L2*L2 - r*r) / (2*L1*L2)
-    knee = -(math.pi - math.acos(cos_k))
+    knee = ((math.pi/2) - math.acos(cos_k))
 
     phi = math.atan2(z, x)
     cos_a = (L1*L1 + r*r - L2*L2) / (2*L1*r)
     alpha = math.acos(cos_a)
 
-    thigh = phi + alpha - math.pi/2
+    thigh = 2.41 - phi - alpha#phi + alpha - math.pi/2
+    thigh = math.degrees(thigh)
+    knee = math.degrees(knee)
+    knee = calculate_knee_motor_deg(thigh, knee)
+    thigh = math.radians(thigh)
+    knee = math.radians(knee)
+
     return thigh, knee
+#changes leg ik .i have tried this in forward gait and the front right leg will hop beacause of the urdf it should work with real leg.
+#i have not added the transformation equation from knee servo to knee angle
+    
 
 # ============================================================
 # FOOT TRAJECTORY WITH WORLD STANCE
@@ -134,6 +177,8 @@ class HybridIKTrot(Node):
 
             thigh = THIGH_SIGN[leg] * thigh_ik
             knee  = KNEE_SIGN[leg] * knee_ik
+            knee = 1.57 + knee - 0.31416 
+            thigh = 1.57 + thigh - 1.18682 + 0.524 +0.175
             hip=HIP_SIGN[leg] * 0.06
             idx = LEG_INDEX[leg]
             cmd[idx+0] = hip
